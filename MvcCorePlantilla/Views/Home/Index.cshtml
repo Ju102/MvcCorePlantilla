@@ -1,0 +1,122 @@
+﻿@model ResumenPlantilla
+@{
+    List<string> funciones = ViewData["funciones"] as List<string>;
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body bg-light">
+            <h2 class="text-primary mb-3"><i class="bi bi-briefcase"></i> Búsqueda por Función</h2>
+
+            <form method="post" class="row g-3 align-items-end">
+                <div class="col-md-8">
+                    <label class="form-label fw-bold">Seleccione una función:</label>
+                    <select class="form-select shadow-sm" name="funcion">
+                        <option value="" disabled selected>Elija un puesto...</option>
+                        @foreach (string funcion in funciones)
+                        {
+                            <option value="@funcion" selected="@(ViewData["FuncionSeleccionada"]?.ToString() == funcion)">
+                                @funcion
+                            </option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <button class="btn btn-success w-100 shadow-sm">
+                        <i class="bi bi-search"></i> Buscar Trabajadores
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @if (Model != null)
+    {
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm bg-primary text-white text-center p-3">
+                    <small class="text-uppercase opacity-75">Suma Salarial</small>
+                    <h3 class="mb-0">@Model.SumaSalarial.ToString("N0") €</h3>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm bg-info text-dark text-center p-3">
+                    <small class="text-uppercase opacity-75">Media Salarial</small>
+                    <h3 class="mb-0">@Model.MediaSalarial.ToString("N2") €</h3>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm bg-dark text-white text-center p-3">
+                    <small class="text-uppercase opacity-75">Máximo Salarial</small>
+                    <h3 class="mb-0">@Model.MaximoSalarial.ToString("N0") €</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-lg border-0">
+            <div class="card-header bg-white py-3">
+                <h5 class="mb-0 text-secondary"><i class="bi bi-people-fill"></i> Lista de Trabajadores</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4">Apellido</th>
+                                <th>Turno</th>
+                                <th>Salario</th>
+                                <th>Sala</th>
+                                <th>Hospital</th>
+                                <th class="text-center">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (Trabajador trabajador in Model.ListaTrabajadores)
+                            {
+                                <tr>
+                                    <td class="ps-4 fw-bold">@trabajador.Apellido</td>
+                                    <td>
+                                        @if (trabajador.Turno == "M")
+                                        {
+                                            <span class="badge bg-warning text-dark"><i class="bi bi-sun"></i> Mañana</span>
+                                        }
+                                        else if (trabajador.Turno == "T")
+                                        {
+
+                                            <span class="badge bg-primary"><i class="bi bi-cloud-sun"></i> Tarde</span>
+                                        }
+                                        else
+                                        {
+
+                                            <span class="badge bg-dark"><i class="bi bi-moon-stars"></i> Noche</span>
+                                        }
+                                    </td>
+                                    <td><span class="text-success fw-medium">@trabajador.Salario.ToString("N0") €</span></td>
+                                    <td><span class="badge rounded-pill bg-secondary">Sala @trabajador.IdSala</span></td>
+                                    <td><i class="bi bi-hospital"></i> @trabajador.IdHospital</td>
+                                    <td class="text-center">
+                                        <div class="d-flex justify-content-center gap-2">
+                                            <a class="btn btn-warning btn-sm rounded-pill px-3 shadow-sm fw-bold border-0"
+                                               asp-action="Update"
+                                               asp-route-idempleado="@trabajador.IdEmpleado">
+                                                <i class="bi bi-pencil-square me-1"></i> Editar
+                                            </a>
+                                            <a class="btn btn-danger btn-sm rounded-pill px-3 shadow-sm fw-bold border-0"
+                                               asp-action="Delete"
+                                               asp-route-idempleado="@trabajador.IdEmpleado">
+                                                <i class="bi bi-trash3-fill me-1"></i> Borrar
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="card-footer bg-white text-muted small py-3">
+                Se han encontrado @Model.ListaTrabajadores.Count trabajadores para esta función.
+            </div>
+        </div>
+    }
+</div>

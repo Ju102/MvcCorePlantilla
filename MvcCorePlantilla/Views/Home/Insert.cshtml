@@ -1,0 +1,94 @@
+﻿<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-success text-white py-3">
+                    <h4 class="mb-0 fs-5"><i class="bi bi-person-plus-fill me-2"></i> Registro de Nuevo Trabajador</h4>
+                </div>
+
+                <div class="card-body p-4 bg-light-subtle">
+                    <form method="post" class="needs-validation">
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold text-secondary">ID Empleado</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white"><i class="bi bi-hash text-success"></i></span>
+                                    <input class="form-control border-start-0" type="number" name="idempleado" placeholder="Ej: 7845" required />
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold text-secondary">Apellido</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white"><i class="bi bi-person text-success"></i></span>
+                                    <input class="form-control border-start-0" type="text" name="apellido" placeholder="Apellido del trabajador" required />
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold text-secondary">Función / Puesto</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white"><i class="bi bi-briefcase text-success"></i></span>
+                                    <input class="form-control border-start-0" type="text" name="funcion" placeholder="Ej: Enfermero" required />
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold text-secondary">Turno</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white"><i class="bi bi-clock text-success"></i></span>
+                                    <select class="form-select border-start-0" name="turno">
+                                        <option value="M">Mañana</option>
+                                        <option value="T">Tarde</option>
+                                        <option value="N">Noche</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold text-secondary">Salario</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white text-success fw-bold">€</span>
+                                    <input class="form-control border-start-0" type="number" name="salario" placeholder="0.00" />
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold text-secondary">ID Sala</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white"><i class="bi bi-door-open text-success"></i></span>
+                                    <input class="form-control border-start-0" type="number" name="idsala" placeholder="Nº Sala" />
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold text-secondary">ID Hospital</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white"><i class="bi bi-hospital text-success"></i></span>
+                                    <input class="form-control border-start-0" type="number" name="idhospital" placeholder="Cód. Hosp" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-4 opacity-25">
+
+                        <div class="d-flex gap-2 justify-content-center">
+                            <a asp-action="Index" class="btn btn-outline-secondary px-4">
+                                <i class="bi bi-arrow-left"></i> Volver
+                            </a>
+                            <button type="submit" class="btn btn-success px-5 shadow-sm">
+                                <i class="bi bi-check-circle me-1"></i> Guardar Trabajador
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+            <p class="text-center text-muted mt-3 small">
+                <i class="bi bi-info-circle"></i> Todos los campos marcados son obligatorios para el registro.
+            </p>
+        </div>
+    </div>
+</div>
